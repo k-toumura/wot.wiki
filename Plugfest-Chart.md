@@ -121,7 +121,7 @@ digraph "2018-Sept-Online-Plugfest" {
 
 ![Alt text](https://g.gravizo.com/svg?
   digraph G {
-    aize ="4,4";
+    size ="4,4";
     main [shape=box];
     main -> parse [weight=8];
     parse -> execute;
@@ -135,111 +135,4 @@ digraph "2018-Sept-Online-Plugfest" {
     node [shape=box,style=filled,color=".7 .3 1.0"];
     execute -> compare;
   }
-)
-
-![](http://g.gravizo.com/g?
-digraph "2018-Sept-Online-Plugfest" {
-    rankdir="LR";
-
-    layers="local:hit:pana:fuji";
-
-    node [layer=all,fontname="Helvetica"]
-
-    /* definition of Servients on each layer */
-    node [style=filled,fillcolor=orange];
-    {
-        rank = same;
-        apps [label="Application",shape=plaintext]
-        fujitsu_nr [label="NodeRED\n(Fujitsu)"];
-        hitachinr [label="NodeRED\n(Hitachi)"];
-        pana_nr [label="NodeRED\n(Panasonic)"];
-        pana_bwr [label="Browser\n(Panasonic)"];
-        pana_post [label="Postman/curl\n(Panasonic)"];
-    }
-
-    node [style=filled,fillcolor=green];
-    {
-        rank = same; 
-        rpx [label="Remote\nProxies",shape=plaintext]
-
-        fujitsuremotepx [label="Remote proxy\n(Fujitsu)"];
-        oracle_cloud [label="IoT Cloud Service\n(Oracle)"];
-    }
-
-    node [style=filled,fillcolor=green];
-    {
-        rank=same;
-        lpx [label="Local\nProxies",shape=plaintext]
-        fujitsulocalpx [label="Local proxy\n(Fujitsu)"];
-    }
-
-    node [style=filled,fillcolor=cyan]; 
-    {
-        rank = same;
-        devs [label="Devices",shape=plaintext]
-
-        fujitsusensor [label="Sensors\n(Fujitsu)"];
-        pana_devsim [label="Device sim.\n(Panasonic)"]; 
-        pana_home [label="Home Devices\n(Panasonic)"];
-        intel_light [label="Light\n(Intel)"]; 
-        oracle_pump [label="BluePump\n(Oracle)"];
-        oracle_keti [label="KETI Sensor\n(Oracle)"];
-        smart_illumi [label="Illumi-sensor\n(Oracle)"];
-        smart_lamp [label="Lamp\n(SmartThings)"];
-        siem_event [label="Event Source\n(Siemens)"];
-        siem_park [label="Parking Sensor\n(Siemens)"];
-        siem_festo [label="Festo Live\n(Siemens)"];
-        eure_car [label="MyCarThing\n(Eurecom)"];
-    }
-
-    edge [layer=all,fontname="Helvetica"];
-    apps -> rpx -> lpx -> devs;
-
-    /* tested connection */
-    edge [layer=all]
-    hitachinr -> fujitsuremotepx [label="http+basic"];
-    fujitsuremotepx -> fujitsulocalpx;
-    fujitsulocalpx -> fujitsusensor;
-    hitachinr -> pana_devsim [label="https+bearer;\nlongpoll"];
-    hitachinr -> pana_home [label="https+bearer;\nlongpoll"];
-    hitachinr -> intel_light [label="https+basic"];
-    hitachinr -> oracle_cloud [label="https+basic"];
-    oracle_cloud -> oracle_pump;
-
-    edge [layer=all];
-    pana_nr -> pana_home [label="https+bearer"];
-    pana_nr -> smart_illumi [label="mqtt"];
-    pana_nr -> smart_lamp [label="http"];
-    pana_nr -> siem_park [label="mqtt"];
-    pana_bwr -> fujitsuremotepx [label="http+basic\n(no security setting)"];
-    pana_bwr -> eure_car [label="https+oauth2\n(no security setting)"];
-    pana_bwr -> oracle_cloud [label="https+basic"];
-    pana_post -> pana_devsim [label="http\n(on vlan2)"];
-    pana_post -> oracle_cloud [label="http+basic"];
-    pana_post -> eure_car [label="https+oauth2"];
-
-    edge [layer=all];
-    fujitsu_nr -> fujitsuremotepx [label="http+basic"];
-    fujitsu_nr -> pana_devsim;
-    fujitsu_nr -> pana_home;
-    fujitsu_nr -> intel_light;
-    fujitsu_nr -> smart_lamp;
-    fujitsu_nr -> oracle_pump;
-    fujitsu_nr -> siem_event;
-    fujitsu_nr -> siem_festo [style=dotted];
-    fujitsu_nr -> eure_car;
-    fujitsuremotepx -> fujitsulocalpx [label="websocket"];
-    fujitsulocalpx -> fujitsusensor [label="http"];
-    fujitsulocalpx -> pana_devsim [label="https/\nLongPoll/\n+bearer\n(websocket)"];
-    fujitsulocalpx -> pana_home [label="https/\nLongPoll/\n+bearer\n(websocket)"];
-    fujitsulocalpx -> intel_light [label="http"];
-    fujitsulocalpx -> smart_lamp;
-    fujitsulocalpx -> oracle_pump [style=dotted];
-    fujitsulocalpx -> siem_event;
-    fujitsulocalpx -> siem_festo [style=dotted];
-    fujitsulocalpx -> eure_car;
-
-    /* select layer to be emitted */
-    layerselect="all"; /* pana, fuji, hit */
-}
 )
